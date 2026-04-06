@@ -4,16 +4,18 @@ Highlights matching bracket pairs `()` `[]` `{}` `<>` — even inside strings.
 
 ## Installation
 
-**Option A – VS Code UI**
+**Option A – VS Code Marketplace**
+1. Open Extensions (`Ctrl+Shift+X`)
+2. Search for `DeepBrackets`
+3. Click **Install**
+
+Or click here: [Install from Marketplace](https://marketplace.visualstudio.com/items?itemName=Dev-MB.deepbrackets)
+
+**Option B – VS Code UI (VSIX)**
 1. Open Extensions (`Ctrl+Shift+X`)
 2. Click `···` in the top right
 3. Select **Install from VSIX...**
 4. Choose the `.vsix` file
-
-**Option B – Terminal**
-```powershell
-& "C:\Users\<USERNAME>\AppData\Local\Programs\Microsoft VS Code\bin\code.cmd" --install-extension deepbrackets-0.0.1.vsix --force
-```
 
 Then: `Ctrl+Shift+P` → **Developer: Reload Window**
 
