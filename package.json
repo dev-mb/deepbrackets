@@ -1,0 +1,78 @@
+{
+  "name": "deepbrackets",
+  "displayName": "DeepBrackets",
+  "description": "Highlights matching bracket pairs () [] {} <> – even inside strings.",
+  "version": "0.0.1",
+  "license": "MIT",
+  "publisher": "Dev-MB",
+  "icon": "images/deepbracket.png",
+  "engines": {
+    "vscode": "^1.110.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "deepbrackets.jumpToMatching",
+        "title": "DeepBrackets: Zur passenden Klammer springen"
+      },
+      {
+        "command": "deepbrackets.toggle",
+        "title": "DeepBrackets: Highlighting ein-/ausschalten"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "deepbrackets.jumpToMatching",
+        "key": "alt+j",
+        "mac": "alt+j",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "deepbrackets.toggle",
+        "key": "alt+d",
+        "mac": "alt+d",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "DeepBrackets",
+      "properties": {
+        "deepbrackets.color": {
+          "type": "string",
+          "default": "#d62727",
+          "description": "Rahmen- und Hintergrundfarbe für Klammer-Highlighting (Hex, z.B. #d62727)."
+        },
+        "deepbrackets.highlightBetween": {
+          "type": "boolean",
+          "default": true,
+          "description": "Den Bereich zwischen den passenden Klammern hervorheben."
+        },
+        "deepbrackets.toggle": {
+          "type": "boolean",
+          "default": false,
+          "description": "Highlighting Standard ein- oder ausschalten."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^25.5.0",
+    "@types/vscode": "^1.110.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^10.1.0"
+  }
+}
