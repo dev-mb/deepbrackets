@@ -1,0 +1,14 @@
+{
+  "displayName": "DeepBrackets",
+  "description": "Hebt zusammengehörige Klammerpaare () [] {} <> hervor – auch innerhalb von Strings.",
+  "command.jumpToMatching": "DeepBrackets: Zur passenden Klammer springen",
+  "command.toggle": "DeepBrackets: Highlighting ein-/ausschalten",
+  "config.toggle": "Highlighting beim Start aktivieren.",
+  "config.color": "Rahmen- und Hintergrundfarbe für Klammer-Highlighting (Hex, z.B. #d62727).",
+  "config.bracketStyle": "Darstellungsstil für hervorgehobene Klammern.",
+  "config.bracketStyle.border": "Klammern mit farbigem Rahmen hervorheben.",
+  "config.bracketStyle.font": "Klammern dicker darstellen per Schriftstrich – kein Rahmen.",
+  "config.width": "Rahmen- und Schriftdicke in Pixeln (1–10).",
+  "config.bottomborderwidth": "Dicke der Verbindungslinie zwischen Klammern in Pixeln (1–10).",
+  "config.highlightBetween": "Verbindungslinie zwischen den passenden Klammern anzeigen."
+}

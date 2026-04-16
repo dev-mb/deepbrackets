@@ -28,7 +28,10 @@ Then: `Ctrl+Shift+P` → **Developer: Reload Window**
 | Setting | Standard | Beschreibung |
 |---------|---------|--------------|
 | `deepbrackets.color` | `#d62727` | Farbe für Highlighting (Hex, z.B. `#569cd6`) |
+| `deepbrackets.bracketStyle` | `Borderstyle` | Darstellungsart: `Borderstyle` (Rahmen) oder `Fontstyle` (dickere Klammern) |
+| `deepbrackets.width` | `1` | Randbreite der Klammer-Hervorhebung (1–10 px) |
 | `deepbrackets.highlightBetween` | `true` | Verbindung zwischen Klammern anzeigen |
+| `deepbrackets.bottomborderwidth` | `1` | Breite der Unterstrich-Linie zwischen Klammern (1–10 px) |
 | `deepbrackets.toggle` | `false` | Highlighting beim Start aktiviert |
 
 **File → Preferences → Settings** → nach `DeepBrackets` suchen
@@ -36,7 +39,7 @@ Then: `Ctrl+Shift+P` → **Developer: Reload Window**
 | Kürzel | Funktion |
 |--------|----------|
 | `Alt+J` | Zur passenden Gegenklammer springen |
-| `Alt+T` | Highlighting ein-/ausschalten |
+| `Alt+D` | Highlighting ein-/ausschalten |
 
 **File → Preferences → Keyboard Shortcuts** → nach `deepbrackets` suchen
 
@@ -47,7 +50,10 @@ Then: `Ctrl+Shift+P` → **Developer: Reload Window**
 | Setting | Default | Description |
 |---------|---------|-------------|
 | `deepbrackets.color` | `#d62727` | Highlight color (hex, e.g. `#569cd6`) |
+| `deepbrackets.bracketStyle` | `Borderstyle` | Display style: `Borderstyle` (border frame) or `Fontstyle` (thicker brackets) |
+| `deepbrackets.width` | `1` | Border width of bracket highlight (1–10 px) |
 | `deepbrackets.highlightBetween` | `true` | Show connection between brackets |
+| `deepbrackets.bottomborderwidth` | `1` | Width of the underline between brackets (1–10 px) |
 | `deepbrackets.toggle` | `false` | Enable highlighting on startup |
 
 **File → Preferences → Settings** → search `DeepBrackets`
@@ -55,14 +61,18 @@ Then: `Ctrl+Shift+P` → **Developer: Reload Window**
 | Shortcut | Function |
 |----------|----------|
 | `Alt+J` | Jump to matching bracket |
-| `Alt+T` | Toggle highlighting on/off |
+| `Alt+D` | Toggle highlighting on/off |
 
 **File → Preferences → Keyboard Shortcuts** → search `deepbrackets`
+
+## Credits
+
+Special thanks to [@SiCSh1zZo](https://github.com/SiCSh1zZo) for the idea of style-based bracket highlighting introduced in v1.1.0.
 
 ---
 <br>
 
   **Made with 💻 and ⚡**  
-  *V 0.0.1*
+  *V 1.1.0*
   
   © 2026 [**dev-mb.dev**](https://dev-mb.dev) • All rights reserved

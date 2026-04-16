@@ -1,0 +1,14 @@
+{
+  "displayName": "DeepBrackets",
+  "description": "Highlights matching bracket pairs () [] {} <> – even inside strings.",
+  "command.jumpToMatching": "DeepBrackets: Jump to Matching Bracket",
+  "command.toggle": "DeepBrackets: Toggle Highlighting",
+  "config.toggle": "Enable highlighting on startup.",
+  "config.color": "Border and background color for bracket highlighting (hex, e.g. #d62727).",
+  "config.bracketStyle": "Display style for highlighted brackets.",
+  "config.bracketStyle.border": "Highlight brackets with a colored border.",
+  "config.bracketStyle.font": "Make brackets thicker using font stroke – no border.",
+  "config.width": "Border and stroke thickness in pixels (1–10).",
+  "config.bottomborderwidth": "Thickness of the connecting line between brackets in pixels (1–10).",
+  "config.highlightBetween": "Show a connecting line between matching brackets."
+}

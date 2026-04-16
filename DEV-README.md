@@ -13,14 +13,17 @@
 | Kürzel | Befehl | Funktion |
 |--------|--------|----------|
 | `Alt+J` | `deepbrackets.jumpToMatching` | Zur passenden Gegenklammer springen |
-| `Alt+T` | `deepbrackets.toggle` | Highlighting ein-/ausschalten |
+| `Alt+D` | `deepbrackets.toggle` | Highlighting ein-/ausschalten |
 
 ## Settings
 
 | Setting | Typ | Standard | Beschreibung |
 |---------|-----|---------|--------------|
 | `deepbrackets.color` | string | `#d62727` | Farbe für Highlighting (Hex) |
+| `deepbrackets.bracketStyle` | string | `Borderstyle` | Darstellungsart: `Borderstyle` (Rahmen) oder `Fontstyle` (`-webkit-text-stroke`) |
+| `deepbrackets.width` | number | `1` | Randbreite der Klammer-Hervorhebung (1–10 px) |
 | `deepbrackets.highlightBetween` | boolean | `true` | Verbindungslinie zwischen Klammern |
+| `deepbrackets.bottomborderwidth` | number | `1` | Breite der Unterstrich-Linie zwischen Klammern (1–10 px) |
 | `deepbrackets.toggle` | boolean | `false` | Highlighting beim VS Code-Start aktiviert |
 
 Einstellungen: **File → Preferences → Settings** → `DeepBrackets`  
@@ -29,11 +32,15 @@ Tastenkürzel: **File → Preferences → Keyboard Shortcuts** → `deepbrackets
 ## Projektstruktur
 
 ```
-extension.js       – Haupt-Logik
-package.json       – Manifest (Commands, Keybindings, Settings)
-jsconfig.json      – TS-Checker für JS (noImplicitAny: false)
-CHANGELOG.md       – Versionshistorie
-LICENSE.txt        – Lizenz
+extension.js            – Haupt-Logik
+package.json            – Manifest (Commands, Keybindings, Settings)
+package.nls.json        – NLS-Strings (Englisch, Fallback)
+package.nls.de.json     – NLS-Strings (Deutsch)
+jsconfig.json           – TS-Checker für JS (noImplicitAny: false)
+CHANGELOG.md            – Versionshistorie
+LICENSE.txt             – Lizenz
+images/
+  deepbrackets.png      – Extension-Icon
 ```
 
 ## VSIX bauen & installieren
@@ -48,11 +55,11 @@ npm install -g @vscode/vsce
 cd D:\developer\git_devmb\deepbrackets
 vsce package --allow-star-activation --no-dependencies --allow-missing-repository
 ```
-→ erzeugt `deepbrackets-0.0.1.vsix`
+→ erzeugt `deepbrackets-1.1.0.vsix`
 
 ### Installieren
 ```powershell
-& "C:\Users\morit\AppData\Local\Programs\Microsoft VS Code\bin\code.cmd" --install-extension deepbrackets-0.0.1.vsix --force
+& "C:\Users\morit\AppData\Local\Programs\Microsoft VS Code\bin\code.cmd" --install-extension deepbrackets-1.1.0.vsix --force
 ```
 
 Danach: `Ctrl+Shift+P` → **Developer: Reload Window**
@@ -63,9 +70,9 @@ In `package.json` → `"version"` ändern, dann neu builden.
 ## Architektur / Funktionen
 
 ### `createDecorationTypes()`
-Liest `deepbrackets.color` aus den Settings und erstellt drei `TextEditorDecorationType`-Objekte neu:
-- `bracketDecorationType` – Border + Hintergrund für die Klammern selbst
-- `betweenSameLineDecorationType` – `border-bottom` via `textDecoration`-CSS-Hack (gleiche Zeile)
+Liest `deepbrackets.color`, `deepbrackets.bracketStyle` und `deepbrackets.width` aus den Settings und erstellt drei `TextEditorDecorationType`-Objekte neu:
+- `bracketDecorationType` – je nach `bracketStyle` entweder Border-Rahmen (`Borderstyle`) oder `-webkit-text-stroke` (`Fontstyle`) für die Klammern selbst; Breite wird über `width` gesteuert
+- `betweenSameLineDecorationType` – `border-bottom` via `textDecoration`-CSS-Hack (gleiche Zeile); Breite über `bottomborderwidth`
 - `betweenMultilineDecorationType` – `border-left` via `textDecoration`-CSS-Hack (mehrere Zeilen)
 
 > **Hinweis:** VS Code unterstützt kein `borderBottom`/`borderLeft` direkt. Der Workaround ist `textDecoration: "none; border-bottom: ..."` – das `none` schließt die CSS-Eigenschaft ab, dahinter folgt beliebiges CSS.

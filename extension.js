@@ -22,23 +22,42 @@ function createDecorationTypes() {
     if (betweenSameLineDecorationType) betweenSameLineDecorationType.dispose();
     if (betweenMultilineDecorationType) betweenMultilineDecorationType.dispose();
 
-    const color = vscode.workspace.getConfiguration('deepbrackets').get('color', '#d62727');
+    const cfg = vscode.workspace.getConfiguration('deepbrackets');
+    const color = cfg.get('color', '#d62727');
+    const style = cfg.get('bracketStyle', 'Borderstyle');
+    const width = Math.max(1, Math.min(10, cfg.get('width', 2)));
+    const bottomWidth = Math.max(1, Math.min(10, cfg.get('bottomborderwidth', 2)));
+    const px = `${width}px`;
+    const bottomPx = `${bottomWidth}px`;
 
-    bracketDecorationType = vscode.window.createTextEditorDecorationType({
-        border: `1px solid ${color}`,
-        borderRadius: '2px',
-        backgroundColor: hexToRgba(color, 0.15)
-    });
-
-    // Gleiche Zeile: unterer Rahmen (via textDecoration CSS-Hack)
-    betweenSameLineDecorationType = vscode.window.createTextEditorDecorationType({
-        textDecoration: `none; border-bottom: 1px solid ${hexToRgba(color, 0.8)}`
-    });
-
-    // Mehrere Zeilen: vertikale Führungslinie (via textDecoration CSS-Hack)
-    betweenMultilineDecorationType = vscode.window.createTextEditorDecorationType({
-        textDecoration: `none; border-left: 1px solid ${hexToRgba(color, 0.6)}`
-    });
+    if (style === 'Fontstyle') {
+        // -webkit-text-stroke macht die Klammer-Zeichen sichtbar dicker (unabhängig vom Font)
+        bracketDecorationType = vscode.window.createTextEditorDecorationType({
+            color: color,
+            fontStyle: `italic`,
+            textDecoration: `none; -webkit-text-stroke: ${Math.max(0.5, width * 0.5)}px ${color}`
+        });
+        // Verbindungslinien bleiben gleich wie im border-Modus
+        betweenSameLineDecorationType = vscode.window.createTextEditorDecorationType({
+            textDecoration: `none; border-bottom: ${bottomPx} solid ${hexToRgba(color, 0.5)}`
+        });
+        betweenMultilineDecorationType = vscode.window.createTextEditorDecorationType({
+            textDecoration: `none; border-left: ${bottomPx} solid ${hexToRgba(color, 0.5)}`
+        });
+    } else {
+        // Standard: Rahmen
+        bracketDecorationType = vscode.window.createTextEditorDecorationType({
+            border: `${px} solid ${color}`,
+            borderRadius: '2px',
+            backgroundColor: hexToRgba(color, 0.2)
+        });
+        betweenSameLineDecorationType = vscode.window.createTextEditorDecorationType({
+            textDecoration: `none; border-bottom: ${bottomPx} solid ${hexToRgba(color, 0.8)}`
+        });
+        betweenMultilineDecorationType = vscode.window.createTextEditorDecorationType({
+            textDecoration: `none; border-left: ${bottomPx} solid ${hexToRgba(color, 0.6)}`
+        });
+    }
 }
 
 function findMatchingBracket(text, pos, open, close) {
